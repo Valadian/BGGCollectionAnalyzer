@@ -401,7 +401,8 @@ CollectionItem = function(item,username){
     this.isExpansion = ko.computed(() => this.subtype()=="boardgameexpansion",this)
     this.name = ko.observable(item.getElementsByTagName('name')[0].textContent) //item.getElementsByTagName('originalname').length>0?item.getElementsByTagName('originalname')[0].textContent:
     this.yearpublished = ko.observable(parseInt(item.getElementsByTagName('yearpublished')[0].textContent))
-    this.image = ko.observable(item.getElementsByTagName('thumbnail')[0].textContent) //image
+    var thumbnail = item.getElementsByTagName('thumbnail')[0]
+    this.image = ko.observable(thumbnail ? thumbnail.textContent : "") //image
     this.status_own = ko.observable(item.getElementsByTagName('status')[0].attributes['own'].value=="1")
     this.numplays = ko.observable(item.getElementsByTagName('numplays')[0].textContent)
     //Populated in 2nd call
